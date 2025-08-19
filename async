@@ -1,0 +1,19 @@
+const fs = require("fs").promises;
+
+async function processFile() {
+  try {
+    const content = await fs.readFile("input.txt", "utf8",(err,data)=>{
+        console.log(err,data)
+    });
+
+    const updatedContent = content + "\nProcessed at " + new Date();
+
+    await fs.writeFile("input.txt", updatedContent);
+
+    console.log("File processed successfully!");
+  } catch (err) {
+    console.error("Error:", err);
+  }
+}
+
+processFile();
